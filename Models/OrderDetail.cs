@@ -8,6 +8,6 @@ namespace ContosoPizza.Models
         public int OrderId {get; set;}
 
         public Order Order {get; set; } = null!;
-        public Pizza Pizza {get; set;} = null!;
+        public PizzaModel Pizza {get; set;} = null!;
     }
 }
