@@ -1,0 +1,33 @@
+@ContosoPizza_HostAddress = http://localhost:5073
+
+GET {{ContosoPizza_HostAddress}}/pizza/
+Accept: application/json
+
+###
+
+PUT {{ContosoPizza_HostAddress}}/pizza/
+Content-Type: application/json
+
+{
+    
+    "name": "Lombinho",
+    "isGlutenFree": true
+}
+
+###
+
+POST {{ContosoPizza_HostAddress}}/pizza/4
+Content-Type: application/json
+
+{
+    
+    "name": "Lombinho",
+    "isGlutenFree": true
+}
+
+
+###
+
+DELETE {{ContosoPizza_HostAddress}}/pizza/3
+
+###
