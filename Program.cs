@@ -8,7 +8,7 @@ var builder = WebApplication.CreateBuilder(args);
 builder.Services.AddDbContext<ContosoPizzaContext>(options=>
     options.UseSqlite(builder.Configuration.GetConnectionString("Data Source=ContosoPizza.db")));
 // Informando que a interface pode conversar com o servico
-builder.Services.AddScoped<IPizzaServices, PizzaServices>();
+builder.Services.AddScoped<IPizzaInterface, PizzaServices>();
 
 builder.Services.AddControllers();
 // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle

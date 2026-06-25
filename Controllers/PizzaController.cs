@@ -1,6 +1,7 @@
 using Microsoft.AspNetCore.Mvc;
 using ContosoPizza.Models;
 using ContosoPizza.Services;
+using ContosoPizza.DTO;
 
 namespace ContosoPizza.Controllers;
 
@@ -8,8 +9,8 @@ namespace ContosoPizza.Controllers;
 [Route("[controller]")]
 public class PizzaController : ControllerBase
 {
-    private readonly IPizzaServices _pizzaInterface;
-    public PizzaController(IPizzaServices pizzaServices)
+    private readonly IPizzaInterface _pizzaInterface;
+    public PizzaController(IPizzaInterface pizzaServices)
     {
         _pizzaInterface = pizzaServices;
     }
@@ -30,35 +31,27 @@ public class PizzaController : ControllerBase
         return Ok (pizza);
     }
 
-    // // Método POST para adicionar uma nova pizza
-    // [HttpPost]
-    // public IActionResult Create(Pizza pizza)
-    // {
-    //     PizzaServices.Add(pizza);
-    //     return CreatedAtAction(nameof(Get), new {id = pizza.Id}, pizza);
-    // }
+    // Método POST para adicionar uma nova pizza
+    [HttpPost("CreatePizza")]
+    public async Task<ActionResult<ResponseModel<List<PizzaModel>>>> CreateNewPizza(PizzaCreationDto pizzaCreationDto)
+    {
+        var pizza = await _pizzaInterface.CreateNewPizza(pizzaCreationDto);
+        return Ok (pizza);
+    }
 
-    // // Método PUT para atualizar uma pizza pelo id
-    // [HttpPut("{id}")]
-    // public IActionResult Update(int id, Pizza pizza)
-    // {
-    //     if (id != pizza.Id) return BadRequest();
-        
-    //     var existingPizza = PizzaServices.Get(id);
-    //     if (existingPizza is null) return NotFound();
+    // Método PUT para atualizar uma pizza pelo id
+    [HttpPut("EditPizza")]
+    public async Task<ActionResult<ResponseModel<List<PizzaModel>>>> EditPizza(PizzaEditDto pizzaEditDto)
+    {
+        var pizza = await _pizzaInterface.EditPizza(pizzaEditDto);
+        return Ok (pizza);
+    }
 
-    //     PizzaServices.Update(pizza);
-    //     return NoContent();
-    // }
-
-    // // Método DELETE para remover uma pizza pelo id
-    // [HttpDelete("{id}")]
-    // public IActionResult Delete(int id)
-    // {
-    //     var pizza = PizzaServices.Get(id);
-    //     if (pizza is null) return NotFound();
-        
-    //     PizzaServices.Delete(id);
-    //     return NoContent();
-    // }
+    // Método DELETE para remover uma pizza pelo id
+    [HttpDelete("DeletePizza/{pizzaId}")]
+    public async Task<ActionResult<ResponseModel<List<PizzaModel>>>> DeletePizza(int pizzaId)
+    {
+        var pizza = await _pizzaInterface.DeletePizza(pizzaId);
+        return Ok (pizza);
+    }
 }
